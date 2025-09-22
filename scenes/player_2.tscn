@@ -1,0 +1,32 @@
+[gd_scene load_steps=6 format=3 uid="uid://cyp7h73h1corx"]
+
+[ext_resource type="Texture2D" uid="uid://dq64hv5rrfnng" path="res://assets/fire_assets/All_Fire_Bullet_Pixel_16x16_05.png" id="1_l6tho"]
+[ext_resource type="Script" uid="uid://dk8vv2hd34aso" path="res://scripts/Player2.cs" id="1_s551d"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s551d"]
+atlas = ExtResource("1_l6tho")
+region = Rect2(270, 275, 30, 11)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yjax8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s551d")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oc1kf"]
+size = Vector2(10, 30)
+
+[node name="Player2" type="CharacterBody2D"]
+script = ExtResource("1_s551d")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+rotation = 1.5707964
+sprite_frames = SubResource("SpriteFrames_yjax8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_oc1kf")
